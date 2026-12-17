@@ -56,7 +56,8 @@ function speak(text){
 }
 function reply(question){
  const q=question.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ");let text;
- if(/\b(hello|hi|hey|vanakkam)\b/.test(q))text="Hello! Welcome to INTELLENZA 2K26. How can I help you?";
+ if(/^(hello|hi|hey|vanakkam)$/i.test(q.trim()))text="Hello! Welcome to INTELLENZA 2K26. How can I help you?";
+ else if(((q.includes("workshop") && q.includes("symposium")) || q.includes("both")) && /(fee|cost|price|how much|amount)/.test(q))text="The announced combined fee for both days is 400 rupees.";
  else if(q.includes("workshop")&&/(fee|cost|price|how much|amount)/.test(q))text="The announced workshop fee is 200 rupees.";
  else if(q.includes("symposium")&&/(fee|cost|price|how much|amount)/.test(q))text="The announced symposium fee is 250 rupees.";
  else if(/(both|two days|2 days|two day)/.test(q)&&/(fee|cost|price|how much|amount|register)/.test(q))text="The announced combined fee for both days is 400 rupees.";
